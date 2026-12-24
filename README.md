@@ -21,7 +21,7 @@ A computer vision project for detecting faces in video streams using **MediaPipe
 ## Project Structure
 
 ```text
-FaceDetectionProject/
+Real-Time-Face-Detection/
 ├── FaceDetectionBasics.py
 ├── FaceDetectionModule.py
 └── Videos/
@@ -36,8 +36,8 @@ FaceDetectionProject/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Zidanselawi/FaceDetectionProject.git
-   cd FaceDetectionProject
+   git clone https://github.com/Zidanselawi/Real-Time-Face-Detection.git
+   cd Real-Time-Face-Detection
    ```
 
 2. Install the dependencies:
