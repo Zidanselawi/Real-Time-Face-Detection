@@ -1,18 +1,18 @@
-# Face Detection with OpenCV and MediaPipe
+# Real-Time Face Detection with MediaPipe & OpenCV
 
-A computer vision project for detecting faces in video streams using **MediaPipe Face Detection** and **OpenCV**. The project includes a basic detection example and a reusable face detection module with visual bounding-box annotations.
+A computer vision project that detects faces in video streams using **MediaPipe Face Detection** and **OpenCV**. It includes a basic detection script and a reusable `FaceDetector` class for integrating face detection into other Python applications.
 
 ## Features
 
-- Face detection powered by MediaPipe.
-- Bounding boxes around detected faces.
-- Detection confidence scores displayed on the video.
-- Custom corner-style bounding-box annotations.
+- Face detection using MediaPipe.
+- Bounding-box annotations around detected faces.
+- Detection confidence scores.
+- Custom corner-style bounding-box visualization.
 - Real-time FPS display.
-- Reusable `FaceDetector` Python class.
-- Video-based demonstration examples.
+- Reusable `FaceDetector` class.
+- Video-based examples and webcam integration through OpenCV.
 
-## Technologies
+## Technology Stack
 
 - Python
 - OpenCV
@@ -24,10 +24,17 @@ A computer vision project for detecting faces in video streams using **MediaPipe
 Real-Time-Face-Detection/
 ├── FaceDetectionBasics.py
 ├── FaceDetectionModule.py
+├── requirements.txt
+├── .gitignore
 └── Videos/
     ├── 1.mp4
     ├── 2.mp4
-    ├── ...
+    ├── 3.mp4
+    ├── 4.mp4
+    ├── 5.mp4
+    ├── 6.mp4
+    ├── 7.mp4
+    ├── 8.mp4
     └── 9.mp4
 ```
 
@@ -40,44 +47,55 @@ Real-Time-Face-Detection/
    cd Real-Time-Face-Detection
    ```
 
-2. Install the dependencies:
+2. Create and activate a virtual environment:
+
+   **Windows (PowerShell):**
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+
+   **macOS / Linux:**
 
    ```bash
-   pip install opencv-python mediapipe
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
    ```
 
 ## Usage
 
-### Basic Face Detection
-
-Run the basic detection example:
+Run the basic face detection example:
 
 ```bash
 python FaceDetectionBasics.py
 ```
 
-This example processes a video and displays detected faces with bounding boxes, confidence scores, and FPS.
+This script processes `Videos/9.mp4` and displays detected faces with bounding boxes, confidence scores, and FPS.
 
-### Face Detection Module
-
-Run the module demonstration:
+Run the reusable module demonstration:
 
 ```bash
 python FaceDetectionModule.py
 ```
 
-The module provides a reusable `FaceDetector` class.
+The module demonstration processes `Videos/8.mp4` using the `FaceDetector` class.
 
 ## Using the FaceDetector Class
 
-Import the detector into another Python script:
+The `FaceDetector` class can also be imported into another Python script. For example, the following snippet uses a webcam as the video source:
 
 ```python
 import cv2
 from FaceDetectionModule import FaceDetector
 
 detector = FaceDetector()
-
 cap = cv2.VideoCapture(0)
 
 while True:
@@ -87,7 +105,6 @@ while True:
         break
 
     frame, faces = detector.findFaces(frame)
-
     cv2.imshow("Face Detection", frame)
 
     if cv2.waitKey(1) & 0xFF == ord("q"):
@@ -98,12 +115,17 @@ cv2.destroyAllWindows()
 ```
 
 The `findFaces()` method returns:
-- The image with face annotations.
-- A list containing each detected face's bounding box and confidence score.
 
-## Demo Videos
+- The frame with face annotations (when drawing is enabled).
+- A list of detected faces, each containing its bounding-box coordinates and confidence score.
 
-The `Videos/` directory contains the video samples used by the project examples.
+## How It Works
+
+1. Capture a frame from a video source using OpenCV.
+2. Convert the frame from BGR to RGB.
+3. Process the frame with MediaPipe Face Detection.
+4. Extract the detected face bounding boxes and confidence scores.
+5. Draw the annotations and display the processed frame.
 
 ## Author
 
